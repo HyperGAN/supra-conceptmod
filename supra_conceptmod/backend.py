@@ -648,7 +648,7 @@ class SupraBackend(Backend):
         from transformers import AutoTokenizer, T5EncoderModel
 
         self.tokenizer = AutoTokenizer.from_pretrained(T5_NAME)
-        self.text_encoder = T5EncoderModel.from_pretrained(T5_NAME)
+        self.text_encoder = T5EncoderModel.from_pretrained(T5_NAME, dtype=torch.float32)
         self.text_encoder.to(self.device).eval()
         self.text_encoder.requires_grad_(False)
 
